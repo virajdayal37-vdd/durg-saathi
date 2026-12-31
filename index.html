@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#171717" />
+  <title>DURG SAATHI — Maharashtra Live Heritage Finder | @durgkatha11</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+  <link rel="apple-touch-icon" href="logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --surface: #FFFFFF;
+      --ink: #171717;
+      --muted: #525252;
+      --border: #E5E5E0;
+      --orange: #F36B32;
+      --green: #25D366;
+      --green-bg: #E8FBF0;
+      --green-ink: #0F5132;
+      --amber: #D97706;
+      --amber-bg: #FEF3C7;
+      --amber-ink: #78350F;
+      --red: #DC2626;
+      --red-bg: #FEE2E2;
+      --red-ink: #7F1D1D;
+      --gray-bg: #EFEFEC;
+      --gray-ink: #404040;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: 64px;
+    }
+
+    header {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 14px clamp(16px, 3vw, 28px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 3px solid var(--orange);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .logo-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--orange);
+      background: #FFF6E8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-text h1 {
+      font-family: 'League Spartan', sans-serif;
+      letter-spacing: 0.7px;
+      font-size: clamp(1.3rem, 3vw, 1.75rem);
+      line-height: 1.05;
+      color: #FFFFFF;
+    }
+
+    .brand-text p {
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+      color: #D4D4D4;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slogan {
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.3px;
+    }
+
+    .lang-toggle {
+      display: flex;
+      background: #262626;
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid #3F3F3F;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #D4D4D4;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .sync-bar {
+      background: #1E1E1E;
+      color: #E5E5E5;
+      padding: 8px clamp(16px, 3vw, 28px);
+      font-size: 0.73rem;
+      border-bottom: 1px solid #2A2A2A;
+    }
+
+    .sync-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-chips {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-weight: 600;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: #2A2A2A;
+    }
+
+    .offline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .offline-dot.offline { background: var(--amber); }
+
+    .controls {
+      padding: 18px clamp(16px, 3vw, 28px) 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      font-size: 0.94rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-box:focus { border-color: var(--orange); }
+
+    .pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      flex: 0 0 auto;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 2px;
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .list {
+      padding: 8px clamp(16px, 3vw, 28px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .list { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+
+    @media (min-width: 980px) {
+      .list { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .card:hover {
+      border-color: var(--ink);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .card.status-CLOSED { border-top: 4px solid var(--red); }
+    .card.status-OPEN { border-top: 4px solid var(--green); }
+    .card.status-RESTRICTED { border-top: 4px solid var(--amber); }
+    .card.status-VERIFY_LOCALLY { border-top: 4px solid #737373; }
+
+    .card-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F7F7F5;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .card-media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover .card-media img { transform: scale(1.04); }
+
+    .media-fallback {
+      font-family: 'League Spartan', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.6px;
+      color: #F7F7F5;
+      opacity: 0.9;
+    }
+
+    .media-fallback span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-top: 4px;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 9px;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+    .badge-OPEN { background: var(--green-bg); color: var(--green-ink); }
+    .badge-RESTRICTED { background: var(--amber-bg); color: var(--amber-ink); }
+    .badge-CLOSED { background: var(--red-bg); color: var(--red-ink); }
+    .badge-VERIFY_LOCALLY { background: var(--gray-bg); color: var(--gray-ink); }
+
+    .verified-date {
+      font-size: 0.69rem;
+      color: var(--muted);
+    }
+
+    .card h2 {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .route-preview {
+      font-size: 0.78rem;
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      margin-top: auto;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .overlay.open { display: flex; }
+
+    @media (min-width: 700px) {
+      .overlay { align-items: center; padding: 24px; }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 22px 28px;
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @media (min-width: 700px) {
+      .sheet { border-radius: 18px; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(32px); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      background: #D4D4D4;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    @media (min-width: 700px) { .sheet-handle { display: none; } }
+
+    .sheet-hero {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 14px;
+      background: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sheet-header h2 {
+      font-family: 'League Spartan', 'Noto Sans Devanagari', sans-serif;
+      font-size: 1.5rem;
+      line-height: 1.15;
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .info-cell {
+      background: var(--bg);
+      padding: 10px 11px;
+      border-radius: 10px;
+      font-size: 0.81rem;
+    }
+
+    .info-cell strong {
+      display: block;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .section-box {
+      background: var(--bg);
+      padding: 12px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .warning-box {
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      color: #7C2D12;
+      padding: 12px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .source-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .reset-btn {
+      margin-top: 12px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--orange); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-wrap">
+          <img src="logo.jpeg" alt="Durg Katha Logo" onerror="this.style.display='none';this.parentElement.innerHTML='🚩';" />
+        </div>
+        <div class="brand-text">
+          <h1>DURG SAATHI</h1>
+          <p id="subtitle">Maharashtra Live Heritage Finder · @durgkatha11</p>
+          <div class="slogan">जय शिवराय 🚩</div>
+        </div>
+      </div>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btnEn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btnMr" onclick="setLang('mr')">मराठी</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="sync-bar">
+    <div class="sync-inner">
+      <div class="stat-chips" id="statChips"><span>Sync: —</span></div>
+      <span class="offline-pill"><span class="offline-dot" id="netDot"></span> <span id="netLabel">Online</span></span>
+    </div>
+  </div>
+
+  <div class="app">
+    <section class="controls">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search fort, kot, temple, dargah, church, taluka, district..." oninput="render()" />
+      <div class="pills" id="regionPills"></div>
+      <div class="pills" id="categoryPills"></div>
+      <div class="filter-row">
+        <span id="countText">Loading sites...</span>
+        <div class="toggle-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="openOnly" onchange="render()" />
+            <span id="openOnlyLabel">Open only</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="hiddenOnly" onchange="render()" />
+            <span id="hiddenOnlyLabel">Hidden Gems</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <main class="list" id="siteList"></main>
+
+    <footer>
+      <p>Free &amp; Inclusive Community Initiative by <a href="https://instagram.com/durgkatha11" target="_blank" rel="noopener">@durgkatha11</a>.</p>
+      <p style="margin-top:4px;">Always verify local weather, tide, and Forest Dept / Trust notices before traveling.</p>
+    </footer>
+  </div>
+
+  <div class="overlay" id="overlay" onclick="if(event.target===this) closeSheet()">
+    <div class="sheet" id="sheetContent"></div>
+  </div>
+
+  <script>
+    const CACHE_KEY = 'durg_saathi_data_v6';
+    const SYNC_KEY = 'durg_saathi_sync_v6';
+    const REPORT_BASE = 'https://instagram.com/durgkatha11';
+
+    const FALLBACK_SITES = [
+      {
+        "id": "vasai-fort",
+        "nameEn": "Vasai Fort (Bassein Fort)",
+        "nameMr": "वसई किल्ला (बासेन फोर्ट)",
+        "region": "Konkan & Mumbai",
+        "district": "Palghar",
+        "taluka": "Vasai",
+        "category": "Coastal Fort",
+        "isHidden": false,
+        "status": "OPEN",
+        "lastVerified": "Dec 2026",
+        "weeklyClosed": "Open daily",
+        "timings": "Daylight hours (~6:00 AM – 6:30 PM)",
+        "entryFee": "Free",
+        "routeEn": "Vasai Road (W) → VVMT Bus / Share Auto to Killa Bandar → 5–10 min walk",
+        "routeMr": "वसई रोड (प.) → बस / शेअर रिक्षा (किल्ला बंदर) → ५-१० मिनिटे चालणे",
+        "mapsUrl": "https://maps.google.com/?q=19.3303,72.8135",
+        "warningsEn": "Uneven ruins and unguarded ramparts; avoid isolated corners after dusk.",
+        "warningsMr": "जुने अवशेष व तटबंदी असुरक्षित; संध्याकाळनंतर एकटे फिरणे टाळा.",
+        "sourceNote": "ASI Mumbai Circle / Local ground check",
+        "imageUrl": ""
+      },
+      {
+        "id": "kelve-fort",
+        "nameEn": "Kelva Fort (Kelve Beach)",
+        "nameMr": "केळवे किल्ला",
+        "region": "Konkan & Mumbai",
+        "district": "Palghar",
+        "taluka": "Palghar",
+        "category": "Coastal Fort",
+        "isHidden": true,
+        "status": "OPEN",
+        "lastVerified": "Dec 2026",
+        "weeklyClosed": "Open daily",
+        "timings": "Daylight hours",
+        "entryFee": "Free",
+        "routeEn": "Kelva Road Station → Auto / Bus to Kelva Beach → 5 min walk",
+        "routeMr": "केळवा रोड स्टेशन → रिक्षा / बस (केळवा बीच) → ५ मिनिटे चालणे",
+        "mapsUrl": "https://maps.google.com/?q=19.6105,72.7285",
+        "warningsEn": "Small coastal fort beside Suru grove; safe for kids and elders.",
+        "warningsMr": "सुरूच्या बागेजवळील लहान सागरी किल्ला; कुटुंबासाठी सुरक्षित.",
+        "sourceNote": "Local Palghar heritage listing",
+        "imageUrl": ""
+      },
+      {
+        "id": "harihar-fort",
+        "nameEn": "Harihar Fort (Harshagad)",
+        "nameMr": "हरिहर किल्ला (हर्षगड)",
+        "region": "North Maharashtra",
+        "district": "Nashik",
+        "taluka": "Trimbakeshwar",
+        "category": "Hill Fort",
+        "isHidden": false,
+        "status": "CLOSED",
+        "lastVerified": "Dec 2026",
+        "weeklyClosed": "Closed indefinitely",
+        "timings": "Closed to visitors",
+        "entryFee": "Not open",
+        "routeEn": "Nashik CBS → Trimbakeshwar → Nirgudpada (DO NOT TRAVEL)",
+        "routeMr": "नाशिक सीबीएस → त्र्यंबकेश्वर → निर्गुडपाडा (जाऊ नका)",
+        "mapsUrl": "https://maps.google.com/?q=19.9038,73.4706",
+        "warningsEn": "Closed indefinitely under Trimbakeshwar Forest Range Officer order (19 Aug 2026).",
+        "warningsMr": "१९ ऑगस्ट २०२६ च्या वनविभागाच्या आदेशानुसार अनिश्चित काळासाठी बंद.",
+        "sourceNote": "Forest Range Officer order (19 Aug 2026)",
+        "imageUrl": ""
+      }
+    ];
+
+    let sites = [];
+    let lang = 'en';
+    let selectedRegion = 'All';
+    let selectedCategory = 'All';
+
+    const UI = {
+      en: {
+        subtitle: 'Maharashtra Live Heritage Finder · @durgkatha11',
+        searchPlaceholder: 'Search fort, kot, temple, dargah, church, taluka, district...',
+        openOnly: 'Open only',
+        hiddenOnly: 'Hidden Gems',
+        details: 'Route & Rules',
+        maps: 'Maps',
+        openMaps: 'Open Google Maps Pin',
+        report: 'Report Status Change',
+        timings: 'Timings',
+        fee: 'Entry Fee',
+        weeklyClosed: 'Weekly Closed',
+        verified: 'Verified',
+        route: 'Exact Travel Route',
+        beforeYouGo: 'Before You Go',
+        source: 'Source',
+        empty: 'No matching heritage sites found.',
+        reset: 'Reset Filters',
+        all: 'All'
+      },
+      mr: {
+        subtitle: 'महाराष्ट्र वारसा व सद्यस्थिती मार्गदर्शक · @durgkatha11',
+        searchPlaceholder: 'किल्ला, कोट, मंदिर, दर्गा, चर्च, तालुका किंवा जिल्हा शोधा...',
+        openOnly: 'फक्त खुले असलेले',
+        hiddenOnly: 'अज्ञात / लपलेले वारसे',
+        details: 'मार्ग व नियम',
+        maps: 'मॅप्स',
+        openMaps: 'गुगल मॅप्स पिन उघडा',
+        report: 'बदल कळवा',
+        timings: 'वेळ',
+        fee: 'प्रवेश शुल्क',
+        weeklyClosed: 'साप्ताहिक बंद',
+        verified: 'पडताळणी',
+        route: 'प्रवास मार्ग',
+        beforeYouGo: 'जाण्यापूर्वी महत्त्वाच्या सूचना',
+        source: 'स्रोत',
+        empty: 'कोणतेही ठिकाण सापडले नाही.',
+        reset: 'फिल्टर काढा',
+        all: 'सर्व'
+      }
+    };
+
+    const STATUS_LABELS = {
+      en: { OPEN: 'OPEN', RESTRICTED: 'RESTRICTED', CLOSED: 'CLOSED', VERIFY_LOCALLY: 'VERIFY LOCALLY' },
+      mr: { OPEN: 'खुले', RESTRICTED: 'निर्बंध / परवानगी', CLOSED: 'बंद', VERIFY_LOCALLY: 'स्थानिक खात्री करा' }
+    };
+
+    function updateNetStatus() {
+      const online = navigator.onLine;
+      document.getElementById('netDot').className = 'offline-dot' + (online ? '' : ' offline');
+      document.getElementById('netLabel').textContent = online
+        ? (lang === 'mr' ? 'ऑनलाइन' : 'Online')
+        : (lang === 'mr' ? 'ऑफलाइन मोड' : 'Offline Mode');
+    }
+
+    function updateStats(syncDate) {
+      const openCount = sites.filter(s => s.status === 'OPEN').length;
+      const closedCount = sites.filter(s => s.status === 'CLOSED').length;
+      const restCount = sites.filter(s => s.status === 'RESTRICTED').length;
+      document.getElementById('statChips').innerHTML = `
+        <span>Sync: ${syncDate || 'Dec 2026'}</span>
+        <span>🟢 ${openCount}</span>
+        <span>🔴 ${closedCount}</span>
+        <span>🟡 ${restCount}</span>
+        <span>Total: ${sites.length}</span>
+      `;
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('openOnly').checked = false;
+      document.getElementById('hiddenOnly').checked = false;
+      selectedRegion = 'All';
+      selectedCategory = 'All';
+      buildPills();
+      render();
+    }
+
+    function setLang(l) {
+      lang = l;
+      document.getElementById('btnEn').classList.toggle('active', l === 'en');
+      document.getElementById('btnMr').classList.toggle('active', l === 'mr');
+      document.getElementById('subtitle').textContent = UI[l].subtitle;
+      document.getElementById('searchInput').placeholder = UI[l].searchPlaceholder;
+      document.getElementById('openOnlyLabel').textContent = UI[l].openOnly;
+      document.getElementById('hiddenOnlyLabel').textContent = UI[l].hiddenOnly;
+      updateNetStatus();
+      buildPills();
+      render();
+    }
+
+    function buildPills() {
+      const regions = ['All', ...new Set(sites.map(s => s.region).filter(Boolean))];
+      const categories = ['All', ...new Set(sites.map(s => s.category).filter(Boolean))];
+
+      document.getElementById('regionPills').innerHTML = regions.map(r =>
+        `<button class="pill ${selectedRegion === r ? 'active' : ''}" onclick="selectedRegion='${r}';buildPills();render();">${r === 'All' ? UI[lang].all : r}</button>`
+      ).join('');
+
+      document.getElementById('categoryPills').innerHTML = categories.map(c =>
+        `<button class="pill ${selectedCategory === c ? 'active' : ''}" onclick="selectedCategory='${c}';buildPills();render();">${c === 'All' ? UI[lang].all : c}</button>`
+      ).join('');
+    }
+
+    function openSheet(id) {
+      const s = sites.find(x => x.id === id);
+      if (!s) return;
+      const name = lang === 'mr' ? `${s.nameMr} (${s.nameEn})` : s.nameEn;
+      const route = lang === 'mr' ? s.routeMr : s.routeEn;
+      const warn = lang === 'mr' ? s.warningsMr : s.warningsEn;
+      const badge = STATUS_LABELS[lang][s.status] || s.status;
+      const imgHtml = s.imageUrl
+        ? `<img class="sheet-hero" src="${s.imageUrl}" alt="${s.nameEn}" loading="lazy" onerror="this.style.display='none'" />`
+        : '';
+
+      document.getElementById('sheetContent').innerHTML = `
+        <div class="sheet-handle"></div>
+        ${imgHtml}
+        <div class="sheet-header">
+          <div>
+            <span class="status-badge badge-${s.status}">${badge}</span>
+            <h2>${name}</h2>
+            <div class="meta">${s.district}${s.taluka ? ' · ' + s.taluka : ''} · ${s.category}</div>
+          </div>
+          <button class="close-btn" onclick="closeSheet()" aria-label="Close">×</button>
+        </div>
+
+        <div class="detail-grid">
+          <div class="info-cell"><strong>${UI[lang].timings}</strong>${s.timings}</div>
+          <div class="info-cell"><strong>${UI[lang].fee}</strong>${s.entryFee}</div>
+          <div class="info-cell"><strong>${UI[lang].weeklyClosed}</strong>${s.weeklyClosed || 'Open daily'}</div>
+          <div class="info-cell"><strong>${UI[lang].verified}</strong>${s.lastVerified}</div>
+        </div>
+
+        <div class="section-box">
+          <strong style="display:block;font-size:0.7rem;text-transform:uppercase;color:#525252;margin-bottom:4px;">🚆 ${UI[lang].route}</strong>
+          ${route}
+        </div>
+
+        <div class="warning-box">
+          <strong>⚠️ ${UI[lang].beforeYouGo}:</strong> ${warn}
+        </div>
+
+        <div class="source-note"><strong>${UI[lang].source}:</strong> ${s.sourceNote}</div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="${s.mapsUrl}" target="_blank" rel="noopener">📍 ${UI[lang].openMaps}</a>
+          <a class="btn btn-dark" href="${REPORT_BASE}" target="_blank" rel="noopener">🔄 ${UI[lang].report}</a>
+        </div>
+      `;
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function closeSheet() {
+      document.getElementById('overlay').classList.remove('open');
+    }
+
+    function render() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const openOnly = document.getElementById('openOnly').checked;
+      const hiddenOnly = document.getElementById('hiddenOnly').checked;
+
+      const filtered = sites.filter(s => {
+        if (selectedRegion !== 'All' && s.region !== selectedRegion) return false;
+        if (selectedCategory !== 'All' && s.category !== selectedCategory) return false;
+        if (openOnly && s.status !== 'OPEN') return false;
+        if (hiddenOnly && !s.isHidden) return false;
+        if (!q) return true;
+        const hay = `${s.nameEn} ${s.nameMr} ${s.district} ${s.taluka || ''} ${s.region} ${s.category} ${s.routeEn}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      document.getElementById('countText').textContent = lang === 'mr'
+        ? `${filtered.length} ठिकाणे दाखवत आहे`
+        : `Showing ${filtered.length} sites`;
+
+      if (!filtered.length) {
+        document.getElementById('siteList').innerHTML = `
+          <div class="empty">
+            <div>${UI[lang].empty}</div>
+            <button class="reset-btn" onclick="resetFilters()">${UI[lang].reset}</button>
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('siteList').innerHTML = filtered.map(s => {
+        const name = lang === 'mr' ? `${s.nameMr} (${s.nameEn})` : s.nameEn;
+        const route = lang === 'mr' ? s.routeMr : s.routeEn;
+        const badgeText = STATUS_LABELS[lang][s.status] || s.status;
+        const imgTag = s.imageUrl
+          ? `<img src="${s.imageUrl}" alt="${s.nameEn}" loading="lazy" onerror="this.remove()" />`
+          : '';
+
+        return `
+          <article class="card status-${s.status}" onclick="openSheet('${s.id}')">
+            <div class="card-media">
+              <div class="media-fallback">${s.nameEn.split('(')[0].trim()}<span>${s.district}${s.taluka ? ' · ' + s.taluka : ''} · ${s.category}</span></div>
+              ${imgTag}
+            </div>
+            <div class="card-body">
+              <div class="badge-row">
+                <span class="status-badge badge-${s.status}">${badgeText}</span>
+                <span class="verified-date">${s.isHidden ? '✨ ' : ''}${s.lastVerified}</span>
+              </div>
+              <div>
+                <h2>${name}</h2>
+                <div class="meta">${s.district}${s.taluka ? ' · ' + s.taluka : ''} · ${s.category}</div>
+              </div>
+              <div class="route-preview">${route}</div>
+              <div class="actions" onclick="event.stopPropagation()">
+                <button class="btn btn-dark" onclick="openSheet('${s.id}')">${UI[lang].details}</button>
+                <a class="btn btn-primary" href="${s.mapsUrl}" target="_blank" rel="noopener">📍 ${UI[lang].maps}</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadData() {
+      const cached = localStorage.getItem(CACHE_KEY);
+      const lastSync = localStorage.getItem(SYNC_KEY);
+      if (cached) {
+        try { sites = JSON.parse(cached); } catch (e) { sites = FALLBACK_SITES; }
+      } else {
+        sites = FALLBACK_SITES;
+      }
+      updateStats(lastSync || 'Local Preview');
+      buildPills();
+      render();
+
+      if (location.protocol.startsWith('http')) {
+        try {
+          const res = await fetch('forts.json?t=' + Date.now());
+          if (res.ok) {
+            const fresh = await res.json();
+            sites = fresh;
+            const nowStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+            localStorage.setItem(CACHE_KEY, JSON.stringify(fresh));
+            localStorage.setItem(SYNC_KEY, nowStr);
+            updateStats(nowStr);
+            buildPills();
+            render();
+          }
+        } catch (e) {}
+      }
+    }
+
+    window.addEventListener('online', updateNetStatus);
+    window.addEventListener('offline', updateNetStatus);
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+
+    updateNetStatus();
+    loadData();
+  </script>
+</body>
+</html>
