@@ -816,19 +816,30 @@
       render();
     }
 
-    function buildPills() {
-      const regions = ['All', ...new Set(sites.map(s => s.region).filter(Boolean))];
-      const categories = ['All', ...new Set(sites.map(s => s.category).filter(Boolean))];
+   function toggleRegion(r) {
+  selectedRegion = (selectedRegion === r) ? 'All' : r;
+  buildPills();
+  render();
+}
 
-      document.getElementById('regionPills').innerHTML = regions.map(r =>
-        `<button class="pill ${selectedRegion === r ? 'active' : ''}" onclick="selectedRegion='${r}';buildPills();render();">${r === 'All' ? UI[lang].all : r}</button>`
-      ).join('');
+function toggleCategory(c) {
+  selectedCategory = (selectedCategory === c) ? 'All' : c;
+  buildPills();
+  render();
+}
 
-      document.getElementById('categoryPills').innerHTML = categories.map(c =>
-        `<button class="pill ${selectedCategory === c ? 'active' : ''}" onclick="selectedCategory='${c}';buildPills();render();">${c === 'All' ? UI[lang].all : c}</button>`
-      ).join('');
-    }
+function buildPills() {
+  const regions = ['All', ...new Set(sites.map(s => s.region).filter(Boolean))];
+  const categories = ['All', ...new Set(sites.map(s => s.category).filter(Boolean))];
 
+  document.getElementById('regionPills').innerHTML = regions.map(r =>
+    `<button class="pill ${selectedRegion === r ? 'active' : ''}" onclick="toggleRegion('${String(r).replace(/'/g, "\\'")}')">${r === 'All' ? UI[lang].all : r}</button>`
+  ).join('');
+
+  document.getElementById('categoryPills').innerHTML = categories.map(c =>
+    `<button class="pill ${selectedCategory === c ? 'active' : ''}" onclick="toggleCategory('${String(c).replace(/'/g, "\\'")}')">${c === 'All' ? UI[lang].all : c}</button>`
+  ).join('');
+}
     function openSheet(id) {
       const s = sites.find(x => x.id === id);
       if (!s) return;
